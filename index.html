@@ -151,6 +151,8 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
     }
 
     .logo-group {
@@ -205,7 +207,7 @@
       color: #0f172a;
     }
 
-    .header-btns { display: flex; gap: 12px; }
+    .header-btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
     .btn {
       background: rgba(255, 255, 255, 0.8);
@@ -369,7 +371,7 @@
     .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
     .filter-tabs {
       display: flex; background: rgba(226, 232, 240, 0.6); backdrop-filter: blur(10px);
-      padding: 5px; border-radius: 14px; gap: 4px;
+      padding: 5px; border-radius: 14px; gap: 4px; flex-wrap: wrap;
     }
     .tab-btn {
       border: none; background: transparent; padding: 8px 18px; border-radius: 10px;
@@ -447,6 +449,11 @@
     }
     .card-desc:hover { background: rgba(37, 99, 235, 0.06); color: var(--primary); }
 
+    .card-repo-sub {
+      font-size: 11px; font-weight: 700; color: var(--text-muted);
+      padding: 0 8px; margin-top: 4px; word-break: break-all;
+    }
+
     .desc-inline-input {
       width: 100%; font-size: 1.3rem; font-weight: 900; font-family: inherit;
       padding: 6px 10px; border: 2px solid var(--primary); border-radius: 12px;
@@ -467,6 +474,7 @@
       font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 30px;
       text-decoration: none; transition: all 0.25s; cursor: pointer;
       display: inline-flex; align-items: center; gap: 4px; border: 1px dashed rgba(37, 99, 235, 0.4);
+      flex-shrink: 0;
     }
     .badge-link:hover { transform: scale(1.05); filter: brightness(0.95); border-color: var(--primary); }
 
@@ -475,7 +483,6 @@
       border: 2px solid var(--primary); outline: none; width: 110px; background: #ffffff; color: #0f172a;
     }
 
-    /* === 三等分並排長方條按鈕樣式 === */
     .links-group { 
       display: flex; 
       gap: 6px; 
@@ -497,6 +504,8 @@
       justify-content: center; 
       gap: 3px;
       white-space: nowrap;
+      border: none;
+      cursor: pointer;
     }
     
     .btn-action span {
@@ -510,7 +519,6 @@
     }
     .btn-readme:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(124, 58, 237, 0.4); }
 
-    /* 改用非常顯眼的強烈高對比橘紅漸層 (Live 按鈕) */
     .btn-demo {
       background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
       box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
@@ -569,6 +577,7 @@
       </div>
 
       <div class="header-btns">
+        <button class="btn" onclick="refreshRepos()">🔄 <span id="text-refresh-repos">重新同步 GitHub</span></button>
         <button class="btn" onclick="toggleLayout()"><span id="layout-icon">☰</span> <span id="text-toggle-layout">切換檢視</span></button>
         <button class="btn" onclick="resetHiddenRepos()">👁️ <span id="text-reset-hidden">重置隱藏專案</span></button>
         <button class="btn" onclick="handleLogout()" style="border-color: #fca5a5; color: #dc2626;">🚪 登出</button>
@@ -620,7 +629,7 @@
     <div class="controls-bar">
       <div class="search-input-wrapper">
         <span class="search-icon">🔍</span>
-        <input type="text" id="search" placeholder="搜尋專案描述或分類...">
+        <input type="text" id="search" placeholder="搜尋專案描述、名稱或分類...">
       </div>
 
       <div class="filter-tabs">
@@ -715,16 +724,17 @@
         defaultTitle: '個人網頁入口網站',
         quickLinksTitle: '常用開發與工具網站',
         pinnedTitle: '精選釘選專案 (Pinned Repositories)',
+        refreshRepos: '重新同步 GitHub',
         toggleLayout: '切換檢視',
         resetHidden: '重置隱藏專案',
         statTotal: '專案總數量',
         statLive: '可即時預覽 (LIVE)',
         statHidden: '已隱藏項目',
-        searchPlaceholder: '搜尋專案描述或分類...',
+        searchPlaceholder: '搜尋專案描述、名稱或分類...',
         tabAll: '全部專案',
         tabHtml: 'HTML / Pages',
-        langBtnText: '🌐 繁體中文',
-        emptyText: '尚無專案或符合條件的項目。',
+        langBtnText: '🌐 English',
+        emptyText: '尚無專案或符合條件的項目（若剛按過隱藏，可點擊上方「重置隱藏專案」）。',
         readmeBtn: '📖 README',
         demoBtn: '🚀 LIVE',
         codeBtn: '📦 Code',
@@ -738,15 +748,16 @@
         defaultTitle: 'Personal Web Entrance Portal',
         quickLinksTitle: 'Frequent Tools & Platforms',
         pinnedTitle: 'Pinned Repositories',
+        refreshRepos: 'Sync GitHub',
         toggleLayout: 'Toggle View',
         resetHidden: 'Reset Hidden Repos',
         statTotal: 'Total Projects',
         statLive: 'Live Previewable',
         statHidden: 'Hidden Items',
-        searchPlaceholder: 'Search descriptions or categories...',
+        searchPlaceholder: 'Search descriptions, names or categories...',
         tabAll: 'All Projects',
         tabHtml: 'HTML / Pages',
-        langBtnText: '🌐 English',
+        langBtnText: '🌐 繁體中文',
         emptyText: 'No projects found or matching filter criteria.',
         readmeBtn: '📖 README',
         demoBtn: '🚀 LIVE',
@@ -769,8 +780,8 @@
     };
 
     let currentLang = localStorage.getItem('app_lang') || 'zh-TW';
-    let hiddenRepoIds = JSON.parse(localStorage.getItem('hidden_repos') || '[]');
-    let pinnedRepoIds = JSON.parse(localStorage.getItem('pinned_repos') || '[]');
+    let hiddenRepoIds = Array.from(new Set((JSON.parse(localStorage.getItem('hidden_repos') || '[]')).map(String)));
+    let pinnedRepoIds = Array.from(new Set((JSON.parse(localStorage.getItem('pinned_repos') || '[]')).map(String)));
     let customDescriptions = JSON.parse(localStorage.getItem('custom_descriptions') || '{}');
     let customReadmes = JSON.parse(localStorage.getItem('custom_readmes') || '{}');
     let customCategories = JSON.parse(localStorage.getItem('custom_categories') || '{}');
@@ -786,6 +797,7 @@
     let activeTab = 'all';
     let isListView = false;
     let currentEditingReadmeId = null;
+    let isAppInitialized = false;
 
     const borderStyles = ['style-1', 'style-2', 'style-3', 'style-4', 'style-5'];
 
@@ -802,6 +814,32 @@
       { key: 'archived', label: '🔴 已歸檔', cls: 'status-archived' }
     ];
 
+    function getRepoKeys(repo) {
+      const keys = [];
+      if (repo.name) keys.push(String(repo.name));
+      if (repo.id !== undefined && repo.id !== null) keys.push(String(repo.id));
+      return Array.from(new Set(keys));
+    }
+
+    function getPrimaryRepoKey(repo) {
+      return String(repo.name || repo.id);
+    }
+
+    function hasRepoMatch(repo, idList) {
+      const set = new Set((idList || []).map(String));
+      return getRepoKeys(repo).some(k => set.has(k));
+    }
+
+    function lookupCustomMap(mapObj, repo) {
+      if (!mapObj || typeof mapObj !== 'object') return undefined;
+      for (const k of getRepoKeys(repo)) {
+        if (mapObj[k] !== undefined && mapObj[k] !== null && mapObj[k] !== '') {
+          return mapObj[k];
+        }
+      }
+      return undefined;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       const checkAuthInterval = setInterval(() => {
         if (window.auth && window.onAuthStateChanged) {
@@ -810,7 +848,10 @@
             if (user) {
               document.getElementById('auth-modal').style.display = 'none';
               document.getElementById('app-container').style.display = 'block';
-              initApp();
+              if (!isAppInitialized) {
+                isAppInitialized = true;
+                initApp();
+              }
             } else {
               document.getElementById('auth-modal').style.display = 'flex';
               document.getElementById('app-container').style.display = 'none';
@@ -846,6 +887,10 @@
       fetchLiveRepos();
     }
 
+    function refreshRepos() {
+      fetchLiveRepos();
+    }
+
     function renderQuickLinks() {
       const container = document.getElementById('quick-links-container');
       container.innerHTML = quickLinksData.map(item => `
@@ -871,6 +916,7 @@
       const texts = i18n[currentLang];
       document.getElementById('text-quick-links-title').innerText = texts.quickLinksTitle;
       document.getElementById('text-pinned-title').innerText = texts.pinnedTitle;
+      document.getElementById('text-refresh-repos').innerText = texts.refreshRepos;
       document.getElementById('text-toggle-layout').innerText = texts.toggleLayout;
       document.getElementById('text-reset-hidden').innerText = texts.resetHidden;
       document.getElementById('text-stat-total-label').innerText = texts.statTotal;
@@ -922,8 +968,8 @@
               customCategories = data.customCategories || customCategories;
               customTagColors = data.customTagColors || customTagColors;
               customThumbnails = data.customThumbnails || customThumbnails;
-              hiddenRepoIds = data.hiddenRepoIds || hiddenRepoIds;
-              pinnedRepoIds = data.pinnedRepoIds || pinnedRepoIds;
+              hiddenRepoIds = Array.from(new Set(((data.hiddenRepoIds !== undefined ? data.hiddenRepoIds : hiddenRepoIds) || []).map(String)));
+              pinnedRepoIds = Array.from(new Set(((data.pinnedRepoIds !== undefined ? data.pinnedRepoIds : pinnedRepoIds) || []).map(String)));
               repoStatuses = data.repoStatuses || repoStatuses;
               
               localStorage.setItem('dashboard_header_title', storedTitle);
@@ -1021,33 +1067,55 @@
       inputEl.addEventListener('blur', saveHeaderAction);
     }
 
+    async function fetchAllGitHubRepos(username) {
+      let page = 1;
+      const perPage = 100;
+      const collected = [];
+
+      while (true) {
+        const url = `https://api.github.com/users/${username}/repos?sort=updated&per_page=${perPage}&page=${page}`;
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`GitHub API error: ${response.status}`);
+        }
+        const batch = await response.json();
+        if (!Array.isArray(batch) || batch.length === 0) break;
+        collected.push(...batch);
+        if (batch.length < perPage) break;
+        page += 1;
+      }
+
+      return collected;
+    }
+
     async function fetchLiveRepos() {
       try {
-        const response = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=50`);
-        if (response.ok) {
-          const data = await response.json();
-          allRepos = data.filter(repo => !repo.fork);
-        } else {
-          throw new Error();
-        }
+        const data = await fetchAllGitHubRepos(GITHUB_USERNAME);
+        allRepos = data.filter(repo => !repo.fork);
       } catch (e) {
-        allRepos = [
-          { id: '1', name: "jacky1903002.github.io", description: "", language: "HTML", html_url: `https://github.com/${GITHUB_USERNAME}/jacky1903002.github.io`, updated_at: "2026-10-01T00:00:00Z" },
-          { id: '2', name: "equipmentexpansionganttchart", description: "", language: "HTML", html_url: `https://github.com/${GITHUB_USERNAME}/equipmentexpansionganttchart`, updated_at: "2026-09-15T00:00:00Z" },
-          { id: '3', name: "Machinecustomerconfig", description: "", language: "HTML", html_url: `https://github.com/${GITHUB_USERNAME}/Machinecustomerconfig`, updated_at: "2026-09-10T00:00:00Z" },
-          { id: '4', name: "01-mfgoutput", description: "", language: "HTML", html_url: `https://github.com/${GITHUB_USERNAME}/01-mfgoutput`, homepage: `https://${GITHUB_USERNAME}.github.io/01-mfgoutput`, updated_at: "2026-10-05T00:00:00Z" },
-          { id: '5', name: "02-mfgoutput", description: "", language: "HTML", html_url: `https://github.com/${GITHUB_USERNAME}/02-mfgoutput`, homepage: `https://${GITHUB_USERNAME}.github.io/02-mfgoutput`, updated_at: "2026-09-20T00:00:00Z" },
-          { id: '6', name: "03-mfgoutput", description: "", language: "HTML", html_url: `https://github.com/${GITHUB_USERNAME}/03-mfgoutput`, homepage: `https://${GITHUB_USERNAME}.github.io/03-mfgoutput`, updated_at: "2026-09-25T00:00:00Z" }
-        ];
+        if (allRepos.length === 0) {
+          allRepos = [
+            { id: '1', name: "jacky1903002.github.io", description: "", language: "HTML", has_pages: true, html_url: `https://github.com/${GITHUB_USERNAME}/jacky1903002.github.io`, updated_at: "2026-10-01T00:00:00Z" },
+            { id: '2', name: "equipmentexpansionganttchart", description: "", language: "HTML", has_pages: true, html_url: `https://github.com/${GITHUB_USERNAME}/equipmentexpansionganttchart`, updated_at: "2026-09-15T00:00:00Z" },
+            { id: '3', name: "Machinecustomerconfig", description: "", language: "HTML", has_pages: true, html_url: `https://github.com/${GITHUB_USERNAME}/Machinecustomerconfig`, updated_at: "2026-09-10T00:00:00Z" },
+            { id: '4', name: "01-mfgoutput", description: "", language: "HTML", has_pages: true, html_url: `https://github.com/${GITHUB_USERNAME}/01-mfgoutput`, homepage: `https://${GITHUB_USERNAME}.github.io/01-mfgoutput`, updated_at: "2026-10-05T00:00:00Z" },
+            { id: '5', name: "02-mfgoutput", description: "", language: "HTML", has_pages: true, html_url: `https://github.com/${GITHUB_USERNAME}/02-mfgoutput`, homepage: `https://${GITHUB_USERNAME}.github.io/02-mfgoutput`, updated_at: "2026-09-20T00:00:00Z" },
+            { id: '6', name: "03-mfgoutput", description: "", language: "HTML", has_pages: true, html_url: `https://github.com/${GITHUB_USERNAME}/03-mfgoutput`, homepage: `https://${GITHUB_USERNAME}.github.io/03-mfgoutput`, updated_at: "2026-09-25T00:00:00Z" }
+          ];
+        }
       }
       updateStats();
       filterAndRender();
     }
 
+    function isLivePreviewable(repo) {
+      const lang = (repo.language || '').toLowerCase();
+      return lang === 'html' || Boolean(repo.has_pages) || Boolean(repo.homepage);
+    }
+
     function getRepoDescription(repo) {
-      const repoKey = String(repo.id || repo.name);
       const repoName = repo.name;
-      const customData = customDescriptions[repoKey] || customDescriptions[repoName];
+      const customData = lookupCustomMap(customDescriptions, repo);
       if (customData) {
         if (typeof customData === 'object' && customData[currentLang]) {
           return customData[currentLang];
@@ -1066,20 +1134,24 @@
     }
 
     function getRepoCategory(repo) {
-      const repoKey = String(repo.id || repo.name);
-      return customCategories[repoKey] || customCategories[repo.name] || repo.language || '未分類專案';
+      const customCat = lookupCustomMap(customCategories, repo);
+      if (customCat && String(customCat).trim() !== '') {
+        return String(customCat).trim();
+      }
+      return repo.language || '未分類專案';
     }
 
     function formatUpdateTime(dateStr) {
       if (!dateStr) return '';
       const date = new Date(dateStr);
+      if (Number.isNaN(date.getTime())) return '';
       return `${date.getFullYear()}/${String(date.getMonth() + 1).padStart(2, '0')}/${String(date.getDate()).padStart(2, '0')}`;
     }
 
     function updateStats() {
       document.getElementById('stat-total').innerText = allRepos.length;
       document.getElementById('stat-hidden').innerText = hiddenRepoIds.length;
-      const liveCount = allRepos.filter(r => (r.language === 'HTML' || r.homepage)).length;
+      const liveCount = allRepos.filter(r => isLivePreviewable(r)).length;
       document.getElementById('stat-live').innerText = liveCount;
     }
 
@@ -1087,16 +1159,22 @@
       const keyword = document.getElementById('search').value.toLowerCase().trim();
 
       const visibleRepos = allRepos.filter(repo => {
-        const repoKey = String(repo.id || repo.name);
-        const isHidden = hiddenRepoIds.includes(repoKey) || hiddenRepoIds.includes(repo.name);
+        const isHidden = hasRepoMatch(repo, hiddenRepoIds);
         const desc = getRepoDescription(repo);
         const lang = (repo.language || '').toLowerCase();
         const category = getRepoCategory(repo).toLowerCase();
 
-        const matchesKeyword = desc.toLowerCase().includes(keyword) || lang.includes(keyword) || category.includes(keyword) || repo.name.toLowerCase().includes(keyword);
+        const matchesKeyword =
+          !keyword ||
+          desc.toLowerCase().includes(keyword) ||
+          lang.includes(keyword) ||
+          category.includes(keyword) ||
+          (repo.name || '').toLowerCase().includes(keyword);
 
         let matchesTab = true;
-        if (activeTab === 'html') matchesTab = (lang === 'html');
+        if (activeTab === 'html') {
+          matchesTab = isLivePreviewable(repo);
+        }
 
         return !isHidden && matchesKeyword && matchesTab;
       });
@@ -1108,12 +1186,8 @@
     function renderPinnedRepos() {
       const wrapper = document.getElementById('pinned-section-wrapper');
       const container = document.getElementById('pinned-repos-container');
-      const texts = i18n[currentLang];
 
-      const pinnedList = allRepos.filter(repo => {
-        const repoKey = String(repo.id || repo.name);
-        return pinnedRepoIds.includes(repoKey) || pinnedRepoIds.includes(repo.name);
-      });
+      const pinnedList = allRepos.filter(repo => hasRepoMatch(repo, pinnedRepoIds) && !hasRepoMatch(repo, hiddenRepoIds));
 
       if (pinnedList.length === 0 || document.getElementById('search').value.trim() !== '') {
         wrapper.style.display = 'none';
@@ -1121,13 +1195,13 @@
       }
 
       wrapper.style.display = 'block';
-      container.innerHTML = pinnedList.map((repo, index) => {
+      container.innerHTML = pinnedList.map((repo) => {
         const pageUrl = repo.homepage || `https://${GITHUB_USERNAME}.github.io/${repo.name}/`;
-        const repoKey = String(repo.id || repo.name);
+        const repoKey = getPrimaryRepoKey(repo);
         const currentDesc = getRepoDescription(repo);
-        const statusIdx = repoStatuses[repoKey] || 0;
-        const currentStatus = statusConfigs[statusIdx];
-        const thumbUrl = customThumbnails[repoKey] || customThumbnails[repo.name] || '';
+        const statusIdx = lookupCustomMap(repoStatuses, repo) || 0;
+        const currentStatus = statusConfigs[statusIdx] || statusConfigs[0];
+        const thumbUrl = lookupCustomMap(customThumbnails, repo) || '';
 
         return `
           <div class="card style-1" style="padding: 20px;">
@@ -1138,6 +1212,7 @@
             </div>
             <div class="card-body" style="margin-bottom: 14px;">
               <div class="card-desc" style="font-size: 1.1rem;" ondblclick="enableInlineEdit('${repoKey}')">${currentDesc}</div>
+              <div class="card-repo-sub">${repo.name}</div>
             </div>
             <div class="card-footer" style="padding-top: 10px;">
               <div class="links-group">
@@ -1175,18 +1250,18 @@
             <div class="grid ${isListView ? 'list-view' : ''}" data-category="${categoryName}">
               ${catRepos.map((repo, index) => {
                 const pageUrl = repo.homepage || `https://${GITHUB_USERNAME}.github.io/${repo.name}/`;
-                const repoKey = String(repo.id || repo.name);
+                const repoKey = getPrimaryRepoKey(repo);
                 const currentDesc = getRepoDescription(repo);
                 const currentCat = getRepoCategory(repo);
                 
-                const tagColorIdx = customTagColors[repoKey] || customTagColors[repo.name] || 0;
-                const colorStyle = colorPresets[tagColorIdx];
+                const tagColorIdx = lookupCustomMap(customTagColors, repo) || 0;
+                const colorStyle = colorPresets[tagColorIdx] || colorPresets[0];
                 const borderStyleClass = borderStyles[index % borderStyles.length];
 
-                const statusIdx = repoStatuses[repoKey] || 0;
-                const currentStatus = statusConfigs[statusIdx];
-                const isPinned = pinnedRepoIds.includes(repoKey) || pinnedRepoIds.includes(repo.name);
-                const thumbUrl = customThumbnails[repoKey] || customThumbnails[repo.name] || '';
+                const statusIdx = lookupCustomMap(repoStatuses, repo) || 0;
+                const currentStatus = statusConfigs[statusIdx] || statusConfigs[0];
+                const isPinned = hasRepoMatch(repo, pinnedRepoIds);
+                const thumbUrl = lookupCustomMap(customThumbnails, repo) || '';
                 const updateTimeStr = formatUpdateTime(repo.updated_at);
 
                 return `
@@ -1206,6 +1281,7 @@
                       <div class="card-desc" id="desc-${repoKey}" ondblclick="enableInlineEdit('${repoKey}')" title="💡 雙擊此處編輯專案名稱">
                         ${currentDesc}
                       </div>
+                      <div class="card-repo-sub">${repo.name}</div>
                     </div>
 
                     ${updateTimeStr ? `<div class="card-meta-info">🕒 更新於：${updateTimeStr}</div>` : ''}
@@ -1250,11 +1326,15 @@
     }
 
     function togglePin(id) {
-      const targetId = String(id);
-      if (pinnedRepoIds.includes(targetId)) {
-        pinnedRepoIds = pinnedRepoIds.filter(item => item !== targetId);
+      const targetRepo = allRepos.find(r => getPrimaryRepoKey(r) === String(id) || String(r.id) === String(id));
+      const keysToToggle = targetRepo ? getRepoKeys(targetRepo) : [String(id)];
+      const alreadyPinned = keysToToggle.some(k => pinnedRepoIds.includes(k));
+
+      if (alreadyPinned) {
+        pinnedRepoIds = pinnedRepoIds.filter(item => !keysToToggle.includes(String(item)));
       } else {
-        pinnedRepoIds.push(targetId);
+        pinnedRepoIds.push(String(id));
+        pinnedRepoIds = Array.from(new Set(pinnedRepoIds));
       }
       saveToFirebaseAndLocal({ pinnedRepoIds });
       filterAndRender();
@@ -1284,9 +1364,10 @@
       const modal = document.getElementById('readme-modal');
       const titleEl = document.getElementById('readme-modal-title');
       const textareaEl = document.getElementById('readme-textarea');
+      const repoObj = allRepos.find(r => getPrimaryRepoKey(r) === String(repoKey) || r.name === repoName);
 
       titleEl.innerText = `📖 README 說明 — ${repoName}`;
-      textareaEl.value = customReadmes[repoKey] || '';
+      textareaEl.value = (repoObj ? lookupCustomMap(customReadmes, repoObj) : customReadmes[repoKey]) || '';
       modal.style.display = 'flex';
     }
 
@@ -1315,7 +1396,7 @@
 
       const saveAction = () => {
         const newText = inputEl.value.trim();
-        if (typeof customDescriptions[id] !== 'object') {
+        if (typeof customDescriptions[id] !== 'object' || customDescriptions[id] === null) {
           customDescriptions[id] = {};
         }
         customDescriptions[id][currentLang] = newText || currentText;
@@ -1336,7 +1417,8 @@
       const badgeEl = document.getElementById(`badge-${id}`);
       if (!badgeEl || badgeEl.querySelector('input')) return;
 
-      const currentCat = getRepoCategory(allRepos.find(r => String(r.id || r.name) === String(id)));
+      const foundRepo = allRepos.find(r => getPrimaryRepoKey(r) === String(id) || String(r.id) === String(id));
+      const currentCat = foundRepo ? getRepoCategory(foundRepo) : '未分類專案';
       badgeEl.innerHTML = `<input type="text" class="badge-inline-input" id="badge-input-${id}" value="${currentCat}">`;
       
       const inputEl = document.getElementById(`badge-input-${id}`);
@@ -1377,6 +1459,7 @@
       const targetId = String(id);
       if (!hiddenRepoIds.includes(targetId)) {
         hiddenRepoIds.push(targetId);
+        hiddenRepoIds = Array.from(new Set(hiddenRepoIds));
         saveToFirebaseAndLocal({ hiddenRepoIds });
         updateStats();
         filterAndRender();
